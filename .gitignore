@@ -1,0 +1,8 @@
+/smooth/
+/build/
+/.vs/
+*.csv
+*.log
+*.bin
+inputs.txt
+failure.txt
