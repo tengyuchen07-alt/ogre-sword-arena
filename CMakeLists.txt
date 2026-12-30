@@ -8,6 +8,8 @@ add_executable(Arena
   src/CollisionDetection.cpp
   src/ContactPath.cpp
   src/Icosphere.cpp
+  src/Swing.cpp
+  src/FreeSlash.cpp
   src/main.cpp
   src/MeshDeformer.cpp
   src/NormalCalculator.cpp
