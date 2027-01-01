@@ -21,6 +21,7 @@ int main(int argc, char **argv) try {
   //建立遊戲視窗
   O::NameValuePairList opts;
   auto win = engine.createRenderWindow("Sword Arena", 1152, 720, false, &opts);
+  //建立 3D 場景、角色、相機與光源
   auto &rg = O::ResourceGroupManager::getSingleton();
   rg.addResourceLocation(SDK "/Media/packs/Sinbad.zip", "Zip", "General");
   rg.initialiseAllResourceGroups();
