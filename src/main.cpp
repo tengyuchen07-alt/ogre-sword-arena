@@ -11,12 +11,14 @@
 #include <windows.h>
 namespace O = Ogre;
 int main(int argc, char **argv) try {
+  //初始化ORGE引擎
   std::filesystem::current_path(std::filesystem::absolute(argv[0]).parent_path());
   O::Root engine("", "", "arena.log");
   engine.loadPlugin("RenderSystem_GL");
   engine.loadPlugin("Codec_STBI");
   engine.setRenderSystem(engine.getAvailableRenderers().front());
   engine.initialise(false);
+  //建立遊戲視窗
   O::NameValuePairList opts;
   auto win = engine.createRenderWindow("Sword Arena", 1152, 720, false, &opts);
   auto &rg = O::ResourceGroupManager::getSingleton();
