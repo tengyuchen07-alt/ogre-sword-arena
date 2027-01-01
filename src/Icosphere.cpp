@@ -18,6 +18,7 @@ void buildIcosphere(int level, vector<V> &u, Triangles &f) {
         if (std::min({a.dot(b), a.dot(c), b.dot(c)}) > .4)
           f.push_back(a.cross(b).dot(c) > 0 ? std::array<int, 3>{i, j, k} : std::array<int, 3>{i, k, j});
       }
+  //Subdivision
   while (level--) {
     std::map<std::pair<int, int>, int> cache;
     // 相鄰三角形共用同一個中點 m=normalize(u_a+u_b)，避免接縫。
