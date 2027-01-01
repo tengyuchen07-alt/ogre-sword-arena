@@ -46,11 +46,13 @@ int main(int argc, char **argv) try {
   mat->setAmbient(.8, .28, .06);
   mat->setSpecular(.7, .5, .25, 1);
   mat->setShininess(36);
+  //建立 ManualObject
   auto manual = [&]() {
     auto m = scene->createManualObject();
     scene->getRootSceneNode()->attachObject(m);
     return m;
   };
+  //建立地板
   auto floor = manual();
   auto line = O::MaterialManager::getSingleton().create("Grid", "General");
   line->setLightingEnabled(false);
@@ -69,12 +71,14 @@ int main(int argc, char **argv) try {
     vertex(-40, i);
     vertex(40, i);
   }
+  //讀取遊戲設定檔 arena.cfg
   double limit, recovery, cap, start[2], stop[2];
   int level;
   std::ifstream cfg("arena.cfg");
   if (!(cfg >> limit >> recovery >> level >> start[0] >> stop[0] >> start[1] >> stop[1] >> cap) ||
       !(cap > 0 && cap < 2) || level < 3 || level > 5 || limit < 3 || recovery <= 0)
     throw std::runtime_error("Invalid arena.cfg");
+  //攻擊有效時段
   Windows windows{};
   for (int a = 0; a < 2; a++)
     windows[a].fill({start[a], stop[a]});
@@ -89,11 +93,13 @@ int main(int argc, char **argv) try {
     for (auto w : pair)
       if (!(w.begin >= 0 && w.begin <= w.end && w.end <= 1))
         throw std::runtime_error("Invalid sword window");
+  //地上的橘線
   for (double r : {limit, 2., 2.08})
     for (int i = 0; i < 128; i++)
       for (int j : {i, i + 1})
         vertex(r * cos(j * O::Math::PI / 64), r * sin(j * O::Math::PI / 64), true);
   floor->end();
+  //建立球體
   std::array<Mesh, 2> models{Mesh(level), Mesh(level)};
   for (auto &m : models) {
     m.recovery.duration = recovery;
